@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignSpeak | Hand Sign to English</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="brand">✋ SignSpeak</div>
+  <div class="tag">Hand signs → English</div>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">AI + COMPUTER VISION PROJECT</p>
+    <h1>Let your hands <span>speak.</span></h1>
+    <p>Recognize hand signs, build an English sentence, and listen to it aloud.</p>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="live">Live translator</button>
+    <button class="tab" data-tab="training">Train A–Z</button>
+  </nav>
+
+  <section id="live" class="panel active">
+    <div class="workspace">
+      <div class="camera-card">
+        <div class="card-head"><div><b>Live camera</b><small>Show one hand clearly</small></div><span id="cameraState" class="pill">Camera off</span></div>
+        <div class="video-wrap">
+          <video id="video" autoplay playsinline></video>
+          <canvas id="overlay"></canvas>
+          <div id="cameraPlaceholder">Allow camera access to begin</div>
+        </div>
+        <div class="camera-actions">
+          <button id="startCamera" class="primary">Start camera</button>
+          <button id="stopCamera" class="secondary" disabled>Stop</button>
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="card-head"><div><b>Detected letter</b><small>Press Add letter to build a sentence</small></div><span class="pill green" id="modelState">Model not trained</span></div>
+        <div class="letter" id="detectedLetter">—</div>
+        <div class="confidence" id="confidence">Train your A–Z model to start.</div>
+        <button id="addLetter" class="primary wide" disabled>Add letter to sentence</button>
+        <div class="divider"></div>
+        <b>Your English sentence</b>
+        <div id="sentence" class="sentence" aria-live="polite">Your sentence will appear here…</div>
+        <div class="sentence-actions">
+          <button id="space" class="secondary">Add space</button>
+          <button id="backspace" class="secondary">⌫</button>
+          <button id="clearSentence" class="secondary">Clear</button>
+        </div>
+        <button id="speak" class="speak wide">🔊 Speak sentence</button>
+      </div>
+    </div>
+    <p class="note">Tip: Hold a sign steady, then press “Add letter”. For repeated letters, add the same sign again. Use “Add space” between words.</p>
+  </section>
+
+  <section id="training" class="panel">
+    <div class="training-intro">
+      <h2>Teach the app your hand signs</h2>
+      <p>Every person's hand and camera angle differ. Collect examples for each letter so the model learns your signs.</p>
+    </div>
+    <div class="train-layout">
+      <div class="train-box">
+        <label for="letterSelect">Choose the letter you are showing</label>
+        <select id="letterSelect"></select>
+        <div class="sample-count"><strong id="selectedCount">0</strong><span>samples collected for this letter</span></div>
+        <button id="captureOne" class="primary wide" disabled>Capture 1 sample</button>
+        <button id="captureBurst" class="secondary wide" disabled>Capture 20 samples</button>
+        <p class="small">Keep your hand steady and vary the angle slightly between captures. Aim for 25–40 samples per letter.</p>
+        <button id="trainModel" class="train-button wide">Train A–Z model</button>
+        <div id="trainStatus" class="status">Start the camera, then collect samples.</div>
+      </div>
+      <div class="progress-box">
+        <b>Dataset progress</b>
+        <p class="small">At least 10 samples per letter are required. More examples usually improve results.</p>
+        <div id="progressGrid" class="progress-grid"></div>
+        <button id="refreshCounts" class="secondary wide">Refresh sample counts</button>
+        <button id="resetData" class="danger wide">Delete collected training data</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><span>01</span><b>Camera</b><p>Captures your hand in real time.</p></div>
+      <div><span>02</span><b>Landmarks</b><p>MediaPipe finds 21 hand points.</p></div>
+      <div><span>03</span><b>AI classifier</b><p>A Random Forest model predicts a letter.</p></div>
+      <div><span>04</span><b>English + voice</b><p>Build a sentence and read it aloud.</p></div>
+    </div>
+  </section>
+  <footer>SignSpeak · Educational prototype · Not a certified sign-language interpreter</footer>
+</main>
+<script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
